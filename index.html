@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f1">
+  <meta name="description" content="A little birthday wish made with love for Laura.">
+  <title>Happy Birthday, Laura! ♡</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #593d49;
+      --muted: #967780;
+      --pink: #e783a0;
+      --pink-dark: #c85f80;
+      --cream: #fffaf5;
+      --lavender: #f1e9f4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 18%, #ffe4e8 0, transparent 26rem),
+        radial-gradient(ellipse at 92% 78%, #f0e5f4 0, transparent 29rem),
+        var(--cream);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: min(1120px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 28px clamp(20px, 5vw, 64px) 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .topline .heart { color: var(--pink); font-size: 1.15rem; }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .92fr);
+      align-items: center;
+      gap: clamp(20px, 5vw, 66px);
+      padding: 22px 0 12px;
+    }
+
+    .greeting {
+      position: relative;
+      z-index: 1;
+      padding: clamp(8px, 2vw, 24px) 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding: 9px 14px;
+      border: 1px solid #f3d9df;
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: var(--pink-dark);
+      font-size: .83rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 570px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.2rem, 8vw, 6.7rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .96;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--pink-dark);
+      font-style: italic;
+    }
+
+    .intro {
+      max-width: 440px;
+      margin: 24px 0 0;
+      color: #806873;
+      font-size: clamp(1rem, 1.7vw, 1.13rem);
+      line-height: 1.75;
+    }
+
+    .wish-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding: 14px 21px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--pink-dark);
+      box-shadow: 0 8px 20px #c85f8033;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: .96rem;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .wish-button:hover {
+      transform: translateY(-2px);
+      background: #b94f71;
+      box-shadow: 0 11px 24px #c85f8040;
+    }
+
+    .wish-button:focus-visible {
+      outline: 3px solid #e8a6b8;
+      outline-offset: 4px;
+    }
+
+    .wish {
+      max-width: 420px;
+      margin-top: 20px;
+      padding: 16px 19px;
+      border: 1px solid #f2dce2;
+      border-radius: 18px;
+      background: #fff9f9;
+      color: #765a65;
+      line-height: 1.65;
+      animation: pop-in .35s ease both;
+    }
+
+    .wish[hidden] { display: none; }
+
+    .wish strong { color: var(--pink-dark); }
+
+    .photo-stage {
+      position: relative;
+      min-height: 525px;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .photo-stage::before {
+      position: absolute;
+      z-index: -1;
+      width: min(88%, 430px);
+      aspect-ratio: 1;
+      border: 1px solid #f3dce2;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff1f2, #f8edf7);
+      content: "";
+    }
+
+    .photo-stage::after {
+      position: absolute;
+      z-index: -2;
+      width: min(100%, 490px);
+      aspect-ratio: 1;
+      border: 1px dashed #e9cbd5;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .laura-photo {
+      position: absolute;
+      z-index: 1;
+      right: -3%;
+      bottom: 1%;
+      width: min(61%, 274px);
+      max-height: 95%;
+      object-fit: contain;
+      object-position: bottom;
+      filter: drop-shadow(0 12px 12px #67465720);
+    }
+
+    .flower-photo {
+      position: absolute;
+      z-index: 2;
+      bottom: 0;
+      left: -3%;
+      width: min(76%, 346px);
+      max-height: 91%;
+      object-fit: contain;
+      object-position: bottom;
+      filter: drop-shadow(0 12px 12px #67465720);
+      animation: hello 4s ease-in-out infinite;
+      transform-origin: 50% 90%;
+    }
+
+    .sparkle {
+      position: absolute;
+      z-index: 3;
+      color: #e5a545;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+
+    .sparkle.one { top: 10%; left: 18%; }
+    .sparkle.two { top: 21%; right: 12%; animation-delay: .8s; }
+    .sparkle.three { right: 5%; bottom: 31%; color: var(--pink); animation-delay: 1.3s; }
+
+    .caption {
+      position: absolute;
+      z-index: 4;
+      right: 0;
+      bottom: 7%;
+      padding: 10px 15px;
+      border: 1px solid #f2e2e5;
+      border-radius: 15px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 7px 20px #67465712;
+      color: #806873;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: .95rem;
+      font-style: italic;
+      transform: rotate(3deg);
+    }
+
+    footer {
+      padding-top: 12px;
+      color: #a38b93;
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    @keyframes hello {
+      0%, 100% { transform: rotate(-1deg) translateY(0); }
+      50% { transform: rotate(1deg) translateY(-6px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .6; transform: scale(.85) rotate(-8deg); }
+      50% { opacity: 1; transform: scale(1.12) rotate(8deg); }
+    }
+
+    @keyframes pop-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      .page { padding: 20px 22px 18px; }
+      .topline { font-size: .68rem; }
+      main {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 38px 0 8px;
+      }
+      .greeting { padding: 0; text-align: center; }
+      .eyebrow { margin-bottom: 14px; }
+      h1 { margin-inline: auto; font-size: clamp(3.4rem, 15vw, 5.3rem); }
+      .intro { margin: 17px auto 0; max-width: 390px; }
+      .wish-button { margin-top: 21px; }
+      .wish { margin: 18px auto 0; text-align: left; }
+      .photo-stage { min-height: clamp(320px, 92vw, 440px); margin-top: 2px; }
+      .laura-photo { right: 0; width: min(57%, 235px); }
+      .flower-photo { left: 0; width: min(73%, 300px); }
+      .caption { right: 1%; bottom: 3%; }
+    }
+
+    @media (max-width: 380px) {
+      .page { padding-inline: 16px; }
+      .photo-stage { min-height: 310px; }
+      .caption { font-size: .83rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topline">
+      <span class="heart" aria-hidden="true">♥</span>
+    </header>
+
+    <main>
+      <section class="greeting" aria-labelledby="birthday-title">
+        <h1 id="birthday-title">Happy birthday,<span>Laura!</span></h1>
+        <p class="intro">
+          I hope you like this little gesture of mineeeeee
+        </p>
+        <button class="wish-button" id="wish-button" type="button" aria-expanded="false" aria-controls="birthday-wish">
+          Click hereeeee <span aria-hidden="true">♡</span>
+        </button>
+        <div class="wish" id="birthday-wish" role="status" hidden>
+          <strong>Dear Laura,</strong> may the next years of your life bring you
+          so much laughter and all the happiness you deserve.
+          Keep being wonderfully you. You’re so loved! 
+        </div>
+      </section>
+
+      <section class="photo-stage" aria-label="Laura celebrating with a birthday surprise">
+        <span class="sparkle one" aria-hidden="true">✦</span>
+        <span class="sparkle two" aria-hidden="true">✧</span>
+        <span class="sparkle three" aria-hidden="true">✦</span>
+        <img class="flower-photo" src="flower.png" alt="A man in a party hat holding flowers and a birthday cake">
+        <img class="laura-photo" src="laura.png" alt="Laura, the birthday girl, wearing a birthday hat">
+        <span class="caption">flowers, cake &amp; a biiiiiiig hug</span>
+      </section>
+    </main>
+
+    
+  </div>
+
+  <script>
+    const wishButton = document.querySelector("#wish-button");
+    const birthdayWish = document.querySelector("#birthday-wish");
+
+    wishButton.addEventListener("click", () => {
+      const isOpen = wishButton.getAttribute("aria-expanded") === "true";
+      wishButton.setAttribute("aria-expanded", String(!isOpen));
+      birthdayWish.hidden = isOpen;
+      wishButton.innerHTML = isOpen
+        ? 'Open your little wish <span aria-hidden="true">♡</span>'
+        : 'A wish just for you <span aria-hidden="true">💌</span>';
+    });
+  </script>
+</body>
+</html>
